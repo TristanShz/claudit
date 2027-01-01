@@ -10,6 +10,22 @@ migrates the archive automatically.
 
 ## [Unreleased]
 
+### Added
+
+- Prices of Claude Opus 5.6, Sonnet 5.6, Fable 5.2 and Mythos 5.2. Haiku 5.5
+  stays unpriced for now: its price depends on each request's prompt length.
+
+### Changed
+
+- Models are ranked by tokens instead of cost, on the dashboard and in period
+  reports, so a model without a known price no longer drops out of the
+  overview.
+
+### Fixed
+
+- Cache reads of Claude Sonnet 5.5 are priced at $0.10 per million tokens, as
+  on the current price list, instead of $0.20.
+
 ## [0.12.0] - 2026-11-19
 
 ### Changed

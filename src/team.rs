@@ -241,7 +241,7 @@ pub fn compare(reports: &[Report], period: Period) -> Comparison {
     let members: Vec<String> = latest.keys().map(|a| (*a).to_owned()).collect();
     let reports: Vec<Report> = latest.into_values().cloned().collect();
 
-    let per = |n: f64, d: f64| (d > 0.0).then(|| n / d);
+    let per = |n: f64, d: f64| (d > 0.0).then_some(n / d);
     let metric = |label: &str, help: &str, unit: Unit, f: &dyn Fn(&Report) -> Option<f64>| {
         Row::new(label, help, unit, reports.iter().map(f).collect())
     };

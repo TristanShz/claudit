@@ -49,7 +49,7 @@ fn each_model_reports_its_sessions_messages_tokens_and_cost() {
     let report = report(&env, &Filter::default(), PriceTable::builtin());
 
     let names: Vec<&str> = report.models.iter().map(|m| m.model.as_str()).collect();
-    assert_eq!(names, [OPUS, SONNET, HAIKU], "most expensive first");
+    assert_eq!(names, [OPUS, HAIKU, SONNET], "most tokens first");
 
     let opus = &report.models[0];
     assert_eq!(opus.sessions, 2);
@@ -69,7 +69,7 @@ fn each_model_reports_its_sessions_messages_tokens_and_cost() {
     let share = opus.tokens.cache_read_share().unwrap();
     assert!((share - 72300.0 / 92309.0).abs() < 1e-12, "{share}");
 
-    let haiku = &report.models[2];
+    let haiku = &report.models[1];
     assert_eq!(haiku.sessions, 1);
     assert_eq!(haiku.api_messages, 2);
     assert_eq!(haiku.tokens.total(), 8606);
@@ -78,7 +78,7 @@ fn each_model_reports_its_sessions_messages_tokens_and_cost() {
     assert_eq!(haiku.subagents.tokens.total(), 8606);
     assert_eq!(haiku.subagents.cost.total(), Some(Usd::from_micros(10_506)));
 
-    let sonnet = &report.models[1];
+    let sonnet = &report.models[2];
     assert_eq!(sonnet.sessions, 1);
     assert_eq!(sonnet.api_messages, 2);
     assert_eq!(sonnet.tokens.total(), 6355);
@@ -132,6 +132,32 @@ fn a_model_missing_from_the_price_table_has_an_unknown_cost() {
     // Opus is all of the priced cost; the whole is incomplete.
     assert_eq!(report.cost_share(opus), Some(1.0));
     assert_eq!(report.total_cost.total(), None);
+}
+
+#[test]
+fn an_unpriced_model_keeps_its_rank() {
+    let env = fixture_archive();
+    // A table that only prices the least used model.
+    let prices = PriceTable::from_toml(
+        r#"
+        version = "test"
+        source = "tests/models.rs"
+
+        [models.claude-sonnet-4-6]
+        input = 3.0
+        output = 15.0
+        cache_write_5m = 3.75
+        cache_write_1h = 6.0
+        cache_read = 0.30
+        "#,
+    )
+    .unwrap();
+
+    let report = report(&env, &Filter::default(), &prices);
+
+    let names: Vec<&str> = report.models.iter().map(|m| m.model.as_str()).collect();
+    assert_eq!(names, [OPUS, HAIKU, SONNET]);
+    assert_eq!(report.models[0].cost.total(), None);
 }
 
 #[test]

@@ -28,7 +28,7 @@ impl TokenTotals {
     /// served from the cache, in `0.0..=1.0`; `None` without input tokens.
     pub fn cache_read_share(&self) -> Option<f64> {
         let input_side = self.input + self.cache_write + self.cache_read;
-        (input_side > 0).then(|| self.cache_read as f64 / input_side as f64)
+        (input_side > 0).then_some(self.cache_read as f64 / input_side as f64)
     }
 
     /// SQL selecting the four sums over an `api_messages` alias `m`, in the
