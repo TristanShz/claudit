@@ -56,7 +56,8 @@ pub struct ModelUsage {
 /// Every model's usage, plus the totals shares are taken of.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 pub struct ModelsReport {
-    /// Most expensive (known cost) first, then most tokens, then model id.
+    /// Most tokens first, then model id. Not by cost: a model the price table
+    /// doesn't know yet would sink below every priced one.
     pub models: Vec<ModelUsage>,
     pub total_tokens: TokenTotals,
     pub total_cost: Cost,
@@ -161,10 +162,9 @@ pub fn model_usage(
         report.models.push(usage);
     }
     report.models.sort_by(|a, b| {
-        b.cost
-            .known
-            .cmp(&a.cost.known)
-            .then(b.tokens.total().cmp(&a.tokens.total()))
+        b.tokens
+            .total()
+            .cmp(&a.tokens.total())
             .then_with(|| a.model.cmp(&b.model))
     });
     Ok(report)

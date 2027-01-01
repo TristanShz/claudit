@@ -69,7 +69,7 @@ pub struct Report {
     pub by_day: Vec<Day>,
     /// Most sessions first.
     pub projects: Vec<Project>,
-    /// Most expensive first.
+    /// Most tokens first.
     pub models: Vec<Model>,
     /// Most calls first.
     pub tools: Vec<NamedCalls>,
