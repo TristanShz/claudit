@@ -10,6 +10,8 @@ migrates the archive automatically.
 
 ## [Unreleased]
 
+## [0.13.0] - 2027-01-01
+
 ### Added
 
 - Prices of Claude Opus 5.6, Sonnet 5.6, Fable 5.2 and Mythos 5.2. Haiku 5.5
@@ -363,7 +365,8 @@ First public release.
 - Prebuilt macOS binaries (arm64 and x86_64) published on each tag, and
   `cargo install --git https://github.com/TristanShz/claudit`.
 
-[Unreleased]: https://github.com/TristanShz/claudit/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/TristanShz/claudit/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/TristanShz/claudit/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/TristanShz/claudit/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/TristanShz/claudit/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/TristanShz/claudit/compare/v0.9.0...v0.10.0
